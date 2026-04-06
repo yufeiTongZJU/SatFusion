@@ -11,7 +11,7 @@ Unlike existing approaches that treat **Multi-Frame Super-Resolution (MFSR)** an
 
 **SatFusion*** is an enhanced variant of SatFusion that enables spatially adaptive multi-frame feature aggregation, strengthening the coupling between multi-frame and multi-source features and improving model generalization across diverse input scenarios.
 
-![](G:\Code_SatFusion\SatFusion\SatFuion.png)
+![](SatFusion.png)
 ---
 
 ## 🔬 Key Features
@@ -19,7 +19,7 @@ Unlike existing approaches that treat **Multi-Frame Super-Resolution (MFSR)** an
 - **Multi-Frame Image Fusion (MFIF)** — Aggregates complementary information from multiple LRMS frames  
 - **Multi-Source Image Fusion (MSIF)** — Injects fine-grained spatial details from high-resolution PAN images  
 - **Fusion Composition Module** — Adaptive feature fusion with residual connections and spectral refinement  
-- **SatFusion*** — PAN-guided multi-frame encoding for enhanced robustness to misalignment and noise
+- **SatFusion*** — PAN-guided multi-frame fusing for enhanced robustness to misalignment and noise
 ---
 
 ## 🧩 Architecture
@@ -30,10 +30,10 @@ SatFusion* follows the same overall architecture, with an enhanced PAN-guided de
 - **Inputs:** multiple LRMS images  
 - **Outputs:** the HR semantic feature map
 - **Implementation:** shared encoders, feature aggregation, and PixelShuffle-based decoding  
-- **SatFusion\*:** incorporates PAN-guided feature encoding to improve generalization
+- **SatFusion*:** incorporates PAN-guided feature encoding to improve generalization
 ### 2. Multi-Source Image Fusion (MSIF)
 - **Inputs:** MFIF output + high-resolution PAN image  
-- **Outputs:** the multi-source feature map 
+- **Outputs:** the multi-source feature map
 - **Implementation:** spatial detail injection following pansharpening principles
 ### 3. Fusion Composition Module
 - Combines multi-frame and multi-source features  
@@ -47,7 +47,7 @@ The complete WorldStrat dataset can be downloaded from [https://worldstrat.githu
 This repository provides the **complete experimental pipeline** for the **WorldStrat** dataset.  
 For the **WV3, QB, and GF2** datasets, we provide the **core implementation**, including the model architecture and training configurations, which are implemented based on the **DLPan-Toolbox** framework  
 ([https://github.com/liangjiandeng/DLPan-Toolbox.git](https://github.com/liangjiandeng/DLPan-Toolbox.git)).
----
+
 
 ## ⚙️ Quick Start
 
@@ -115,15 +115,16 @@ pip install -r requirements.txt
 To run the block of Pan-Mamba , Vision-Mamba is required.You can refer to the guidance in [Pan-Mamba](https://github.com/alexhe101/pan-mamba) and this blog [Install Vision Mamba on Linux](https://zhuanlan.zhihu.com/p/687359086).
 
 #### 🚀 Training, Validation & Testing
-Set the params *root* as your root dir of the dataset and *list_of_aios* as "pretrained_model/final_split.csv" in file *Train_Val_Test.py*.Run *Train_Val_Test.py* to train, validate, and test the model.    
-The process of training is visible on [Weights & Biases](wandb.ai).Replace the *project* and *entity* in *src/train.py*.For details, refer to [Weights & Biases quickstart guide](https://wandb.ai/quickstart?).
----
+
+Set the params `root` as your root dir of the dataset and `list_of_aios` as `"pretrained_model/final_split.csv"` in file `Train_Val_Test.py`. Run `Train_Val_Test.py` to train, validate, and test the model.
+
+The process of training is visible on [Weights & Biases](https://wandb.ai). Replace the `project` and `entity` in `src/train.py`. For details, refer to [Weights & Biases quickstart guide](https://wandb.ai/quickstart?).
+
 
 ### 🛰️ WV3 / QB / GF2 Datasets (Core Implementation)
 
 For the WV3, QB, and GF2 datasets, we provide the core implementation of **SatFusion / SatFusion***,
 including the model architecture and training configurations.
-
 The experiments are implemented based on the **DLPan-Toolbox** framework.
 Please refer to the official repository ([https://github.com/liangjiandeng/DLPan-Toolbox.git](https://github.com/liangjiandeng/DLPan-Toolbox.git)) for dataset preparation and execution details.
 
