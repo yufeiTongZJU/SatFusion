@@ -1,7 +1,7 @@
-# 🌍 SatFusion / SatFusion*: A Unified Framework for Enhancing Remote Sensing Images via Multi-Frame and Multi-Source Fusion
+# 🌍 SatFusion: A Unified Framework for Enhancing Remote Sensing Images via Multi-Frame and Multi-Source Images Fusion
 
 > Official Implementation of **SatFusion** and its enhanced variant **SatFusion***  
-> **SatFusion: A Unified Framework for Enhancing Remote Sensing Images via Multi-Frame and Multi-Source Image Fusion**
+> **SatFusion: A Unified Framework for Enhancing Remote Sensing Images via Multi-Frame and Multi-Source Images Fusion**
 ---
 
 ## 🛰️ Overview
@@ -9,7 +9,7 @@
 
 Unlike existing approaches that treat **Multi-Frame Super-Resolution (MFSR)** and **Pansharpening** as separate tasks, SatFusion integrates both into a single end-to-end architecture, enabling improved **reconstruction quality, robustness, and generalization**.
 
-**SatFusion*** is an enhanced variant of SatFusion that further improves robustness under **temporal misalignment and real-world degradations** by incorporating **PAN-guided multi-frame feature encoding**.
+**SatFusion*** is an enhanced variant of SatFusion that enables spatially adaptive multi-frame feature aggregation, strengthening the coupling between multi-frame and multi-source features and improving model generalization across diverse input scenarios.
 
 ![](G:\Code_SatFusion\SatFusion\SatFuion.png)
 
@@ -17,7 +17,7 @@ Unlike existing approaches that treat **Multi-Frame Super-Resolution (MFSR)** an
 
 ## 🔬 Key Features
 - **Unified Fusion Framework** — Joint multi-frame and multi-source optimization within a single architecture  
-- **Multi-Temporal Image Fusion (MTIF)** — Aggregates complementary information from multiple LRMS frames  
+- **Multi-Frame Image Fusion (MFIF)** — Aggregates complementary information from multiple LRMS frames  
 - **Multi-Source Image Fusion (MSIF)** — Injects fine-grained spatial details from high-resolution PAN images  
 - **Fusion Composition Module** — Adaptive feature fusion with residual connections and spectral refinement  
 - **SatFusion*** — PAN-guided multi-frame encoding for enhanced robustness to misalignment and noise
@@ -27,18 +27,18 @@ Unlike existing approaches that treat **Multi-Frame Super-Resolution (MFSR)** an
 SatFusion consists of three core modules.  
 SatFusion* follows the same overall architecture, with an enhanced PAN-guided design in the multi-temporal fusion stage.
 
-### 1. Multi-Temporal Image Fusion (MTIF)
+### 1. Multi-Frame Image Fusion (MFIF)
 - **Inputs:** multiple LRMS images  
-- **Outputs:** temporally enhanced MS features  
+- **Outputs:** the HR semantic feature map
 - **Implementation:** shared encoders, feature aggregation, and PixelShuffle-based decoding  
-- **SatFusion\*:** incorporates PAN-guided feature encoding to improve temporal alignment and stability
+- **SatFusion\*:** incorporates PAN-guided feature encoding to improve generalization
 ### 2. Multi-Source Image Fusion (MSIF)
-- **Inputs:** MTIF output + high-resolution PAN image  
-- **Outputs:** spatially enhanced MS feature map  
-- **Implementation:** PAN-guided spatial detail injection following pansharpening principles
+- **Inputs:** MFIF output + high-resolution PAN image  
+- **Outputs:** the multi-source feature map 
+- **Implementation:** spatial detail injection following pansharpening principles
 ### 3. Fusion Composition Module
-- Combines multi-temporal and multi-source features  
-- Employs residual connections and 1×1 convolutions for adaptive spectral balancing
+- Combines multi-frame and multi-source features  
+- Employs residual connections and a residual convolution block for adaptive spectral balancing
 ---
 
 ## 🌍 Dataset
@@ -170,4 +170,4 @@ code_wv3_qb_gf2/
 ---
 ## 🤝 Issues and Contributions
 If you encounter any issues or have suggestions for improvement, please feel free to open an issue in the GitHub issue tracker.   
-We appreciate your use of SatFusion for your satellite image enhancement needs!We hope it proves to be a valuable framework.
+We appreciate your use of SatFusion for your RS image enhancement needs! We hope it proves to be a valuable framework.
