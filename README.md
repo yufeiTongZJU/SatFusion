@@ -25,7 +25,7 @@ Unlike existing approaches that treat **Multi-Frame Super-Resolution (MFSR)** an
 
 ## 🧩 Architecture
 SatFusion consists of three core modules.  
-SatFusion* follows the same overall architecture, with an enhanced PAN-guided design in the multi-temporal fusion stage.
+SatFusion* follows the same overall architecture, with an enhanced PAN-guided design in the multi-frame fusion stage.
 
 ### 1. Multi-Frame Image Fusion (MFIF)
 - **Inputs:** multiple LRMS images  
