@@ -19,7 +19,7 @@ Unlike existing approaches that treat **Multi-Frame Super-Resolution (MFSR)** an
 - **Multi-Frame Image Fusion (MFIF)** — Aggregates complementary information from multiple LRMS frames  
 - **Multi-Source Image Fusion (MSIF)** — Injects fine-grained spatial details from high-resolution PAN images  
 - **Fusion Composition Module** — Adaptive feature fusion with residual connections and spectral refinement  
-- **SatFusion*** — PAN-guided multi-frame fusing for enhanced robustness to misalignment and noise
+- **SatFusion*** — PAN-guided multi-frame fusing for enhanced model generalization
 ![](SatFusion2.png)
 ---
 
