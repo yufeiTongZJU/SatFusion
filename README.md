@@ -20,6 +20,7 @@ Unlike existing approaches that treat **Multi-Frame Super-Resolution (MFSR)** an
 - **Multi-Source Image Fusion (MSIF)** — Injects fine-grained spatial details from high-resolution PAN images  
 - **Fusion Composition Module** — Adaptive feature fusion with residual connections and spectral refinement  
 - **SatFusion*** — PAN-guided multi-frame fusing for enhanced robustness to misalignment and noise
+![](SatFusion2.png)
 ---
 
 ## 🧩 Architecture
@@ -47,7 +48,7 @@ The complete WorldStrat dataset can be downloaded from [https://worldstrat.githu
 This repository provides the **complete experimental pipeline** for the **WorldStrat** dataset.  
 For the **WV3, QB, and GF2** datasets, we provide the **core implementation**, including the model architecture and training configurations, which are implemented based on the **DLPan-Toolbox** framework  
 ([https://github.com/liangjiandeng/DLPan-Toolbox.git](https://github.com/liangjiandeng/DLPan-Toolbox.git)).
-
+---
 
 ## ⚙️ Quick Start
 
@@ -164,10 +165,9 @@ code_wv3_qb_gf2/
   For each architecture (e.g., PNN, TRNet_PNN, TRNet_PAN_PNN,), the implementation
   is typically divided into two parts:
   - `*_main.py`: loss functions  
-  - `model_*.py`: defines the network architecture  
-
-
+  - `model_*.py`: defines the network architecture
 ---
+
 ## 🤝 Issues and Contributions
 If you encounter any issues or have suggestions for improvement, please feel free to open an issue in the GitHub issue tracker.   
 We appreciate your use of SatFusion for your RS image enhancement needs! We hope it proves to be a valuable framework.
