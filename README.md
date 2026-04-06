@@ -12,7 +12,6 @@ Unlike existing approaches that treat **Multi-Frame Super-Resolution (MFSR)** an
 **SatFusion*** is an enhanced variant of SatFusion that enables spatially adaptive multi-frame feature aggregation, strengthening the coupling between multi-frame and multi-source features and improving model generalization across diverse input scenarios.
 
 ![](G:\Code_SatFusion\SatFusion\SatFuion.png)
-
 ---
 
 ## 🔬 Key Features
