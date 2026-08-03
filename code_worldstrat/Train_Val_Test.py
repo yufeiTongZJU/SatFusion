@@ -1,15 +1,17 @@
-# run_experiments.py
-import subprocess
 import os
+import subprocess
+import sys
+from pathlib import Path
 
-# 设置环境变量, 选择GPU编号
-os.environ['CUDA_VISIBLE_DEVICES'] = '6'
-os.environ["http_proxy"] = "http://127.0.0.1:1234"
-os.environ["https_proxy"] = "http://127.0.0.1:1234"
+# Resolve paths relative to this file so the script works from any directory.
+PROJECT_DIR = Path(__file__).resolve().parent
+DATA_ROOT = Path(
+    os.environ.get("WORLDSTRAT_ROOT", PROJECT_DIR.parent / "dataset_entire")
+).expanduser().resolve()
 
 # 基础命令
 default_train_command = [
-    "python", "/train.py",                          # 调用 train.py
+    sys.executable, str(PROJECT_DIR / "train.py"),
     "--accelerator", "gpu",
     "--devices", "1",
     "--precision", "16",
@@ -31,7 +33,7 @@ default_train_command = [
 
     # Data
     "--dataset", "JIF",
-    "--root", "/dateset_entire",                    # 下载数据(https://worldstrat.github.io/)放于同级别文件夹下
+    "--root", str(DATA_ROOT),
     "--input_size", "160", "160",
     "--output_size", "500", "500",
     "--chip_size", "50", "50",
@@ -45,7 +47,7 @@ default_train_command = [
     "--w_sam", "0.2",
 
     # Training, validation, test splits
-    "--list_of_aois", "pretrained_model/final_split.csv",
+    "--list_of_aois", str(PROJECT_DIR / "pretrained_model" / "final_split.csv"),
 ]
 
 ''' 
@@ -72,4 +74,4 @@ runs = [
 # 顺序执行
 for i, run in enumerate(runs):
     print(f"\n========== Running experiment {i} ==========\n")
-    subprocess.run(run)   # 每个 run 是独立进程，结束后自动释放 /dev/shm
+    subprocess.run(run, check=True, cwd=PROJECT_DIR)
