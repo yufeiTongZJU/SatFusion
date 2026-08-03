@@ -1,6 +1,3 @@
-import sys
-import os
-sys.path.append("/home/tongyufei/SatFusion")
 from typing_extensions import Self
 import numpy as np
 import torch

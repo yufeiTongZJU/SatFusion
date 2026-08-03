@@ -19,6 +19,7 @@ env/
 wandb/
 lightning_logs/
 checkpoints/
+results/
 
 # Editors and operating systems
 .vscode/

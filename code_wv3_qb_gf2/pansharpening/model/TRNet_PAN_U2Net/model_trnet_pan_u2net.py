@@ -478,7 +478,7 @@ class TRNet_PAN_U2Net(nn.Module):
         # ================= 保存训练的部分多时相多光谱的图像，到位置 --> save_name_output，用于观察 ================= #
         #     1. 调整格式： showimage8的输入格式是[h,w,C]，当前多光谱图像ms的格式是[B,C,h,w]
         #     2. 保存图像个数： 总共只需要记录 5 张多光谱图像 ms 即可，即可以选取第一批次的前 5 张多光谱图像记录
-        save_train_dir = r"/home/tongyufei/Pansharpen-DL-toolbox/UDL/results/image/TRNet_PAN_U2Net/train"
+        save_train_dir = r"results/image/TRNet_PAN_U2Net/train"
         if self.training and not getattr(self, "_saved_train_images_done", False):
             os.makedirs(save_train_dir, exist_ok=True)  # 若不存在就创建
             with torch.no_grad():
@@ -519,7 +519,7 @@ class TRNet_PAN_U2Net(nn.Module):
         # ================= 保存训练的部分多光谱的图像，到位置 --> save_name_output，用于观察 ================= #
         #     1. 调整格式： showimage8的输入格式是[h,w,C]，当前多光谱图像ms的格式是[B,C,h,w]
         #     2. 保存图像个数： 总共只需要记录 5 张多光谱图像 ms 即可，即可以选取第一批次的前 5 张多光谱图像记录
-        save_val_dir = r"/home/tongyufei/Pansharpen-DL-toolbox/UDL/results/image/TRNet_PAN_U2Net/test"
+        save_val_dir = r"results/image/TRNet_PAN_U2Net/test"
         if not self.training and not getattr(self, "_saved_train_images_done", False):
             os.makedirs(save_val_dir, exist_ok=True)  # 若不存在就创建
             with torch.no_grad():

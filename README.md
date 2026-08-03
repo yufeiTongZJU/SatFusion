@@ -135,7 +135,13 @@ cd code_worldstrat
 WORLDSTRAT_ROOT=/path/to/dataset CUDA_VISIBLE_DEVICES=0 python Train_Val_Test.py
 ```
 
-If `WORLDSTRAT_ROOT` is not set, the script uses `dataset_entire` next to the repository directory. Edit the `runs` list in `Train_Val_Test.py` to select the MFIF and MSIF modules for an experiment.
+If `WORLDSTRAT_ROOT` is not set, the script uses `dataset_entire` in the repository root. Edit the `runs` list in `Train_Val_Test.py` to select the MFIF and MSIF modules for an experiment.
+
+For inference, additionally set `SATFUSION_CHECKPOINT` to a trained checkpoint:
+
+```bash
+WORLDSTRAT_ROOT=/path/to/dataset SATFUSION_CHECKPOINT=/path/to/model.ckpt CUDA_VISIBLE_DEVICES=0 python Inference.py
+```
 
 The process of training is visible on [Weights & Biases](https://wandb.ai). Replace the `project` and `entity` in `src/train.py`. For details, refer to [Weights & Biases quickstart guide](https://wandb.ai/quickstart?).
 
@@ -146,6 +152,7 @@ For the WV3, QB, and GF2 datasets, we provide the core implementation of **SatFu
 including the model architecture and training configurations.
 The experiments are implemented based on the **DLPan-Toolbox** framework.
 Please refer to the official repository ([https://github.com/liangjiandeng/DLPan-Toolbox.git](https://github.com/liangjiandeng/DLPan-Toolbox.git)) for dataset preparation and execution details.
+Generated preview images are written to `results/image/` relative to the working directory.
 
 #### 📁 Code Architecture
 ```

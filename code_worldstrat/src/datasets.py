@@ -1971,8 +1971,12 @@ def make_transforms_probav():
 
 if __name__ == "__main__":
     """ Median and std of dataset bands. """
-    root_lr = '/home/tongyufei/SatFusion/dateset_entire/lr_dataset/*/L2A'
-    root_hr = '/home/tongyufei/SatFusion/dateset_entire/hr_dataset/*/'
+    project_dir = Path(__file__).resolve().parents[1]
+    dataset_root = Path(
+        os.environ.get("WORLDSTRAT_ROOT", project_dir.parent / "dataset_entire")
+    ).expanduser().resolve()
+    root_lr = str(dataset_root / "lr_dataset" / "*" / "L2A")
+    root_hr = str(dataset_root / "hr_dataset" / "*")
     subdir = ""
     file_postfix_lr = '-L2A_data.tiff'
     file_postfix_hr = '_ps.tiff'
@@ -1983,10 +1987,11 @@ if __name__ == "__main__":
     pansharpen_hr = True
     load_metadata = False
 
-    # 🔹 如果有 list_of_aois 参数，读取 CSV 得到 AOI 列表
-    list_of_aois = '/home/tongyufei/SatFusion/Code_WWW/pretrained_model/example.csv'
-    if list_of_aois is not None:
-        list_of_aois = list(pd.read_csv(list_of_aois, index_col=1).index)
+    # 如果设置了 WORLDSTRAT_AOI_LIST，读取 CSV 得到 AOI 列表。
+    list_of_aois_path = os.environ.get("WORLDSTRAT_AOI_LIST")
+    list_of_aois = None
+    if list_of_aois_path:
+        list_of_aois = list(pd.read_csv(list_of_aois_path, index_col=1).index)
     multiprocessing_manager = Manager()
     # dataset_lr = SatelliteDataset(
     #     root=root_lr, subdir="", number_of_revisits=8, file_postfix=file_postfix_lr, list_of_aois=list_of_aois, multiprocessing_manager=multiprocessing_manager

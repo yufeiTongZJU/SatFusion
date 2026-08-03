@@ -2,14 +2,17 @@ from src.train import *
 import torch
 import gc
 import os
+import sys
+from pathlib import Path
 
-os.environ['CUDA_VISIBLE_DEVICES'] = '1'
-os.environ["http_proxy"] = "http://127.0.0.1:1234"
-os.environ["https_proxy"] = "http://127.0.0.1:1234"
+PROJECT_DIR = Path(__file__).resolve().parent
+DATA_ROOT = Path(
+    os.environ.get("WORLDSTRAT_ROOT", PROJECT_DIR.parent / "dataset_entire")
+).expanduser().resolve()
 
 default_train_command = [
     # Batch size, gpus, limits
-    "python",
+    str(PROJECT_DIR / "Inference.py"),
     "--accelerator", "gpu",
     "--devices", "1",
     "--precision", "32",
@@ -31,7 +34,7 @@ default_train_command = [
 
     # Data
     "--dataset", "JIF",
-    "--root", "\dataset_entire",           # 下载数据(https://worldstrat.github.io/)放于同级别文件夹下
+    "--root", str(DATA_ROOT),
     "--input_size", "160", "160",
     "--output_size", "500", "500",
     "--chip_size", "50", "50",
@@ -45,7 +48,7 @@ default_train_command = [
     "--w_sam", "0.2",
 
     # Training, validation, test splits
-    "--list_of_aois", "pretrained_model/final_split.csv",
+    "--list_of_aois", str(PROJECT_DIR / "pretrained_model" / "final_split.csv"),
 
 ]
 
@@ -59,6 +62,12 @@ default_train_command = [
 
 
 if __name__ == '__main__':
+    checkpoint_path = os.environ.get("SATFUSION_CHECKPOINT")
+    if not checkpoint_path:
+        raise RuntimeError(
+            "Set SATFUSION_CHECKPOINT to the trained model checkpoint before inference."
+        )
+
     sys.argv = default_train_command
     sys.argv += ["--ourMISRmodel", "HighResNet", "--ourSharpeningmodel", "PANNet", "--use_artificial_dataset"]
 
@@ -70,7 +79,7 @@ if __name__ == '__main__':
     generate_model_backbone(args, dataloaders)
     add_gpu_augmentations(args)
     model = LitModel.load_from_checkpoint(
-        checkpoint_path="   ",
+        checkpoint_path=str(Path(checkpoint_path).expanduser().resolve()),
         backbone = args.backbone,
         weights_only=False
     )

@@ -326,7 +326,7 @@ class TRNet_PAN_FusionNet(nn.Module):
         #     1. 调整格式： showimage8的输入格式是[h,w,C]，当前多时相多光谱图像 ms_made 的格式是[B,R,C,h,w]，所以需要每一批每一个revisited单独保存
         #     2. 保存图像个数： 总共只需要记录 5 对多时相多光谱图像 ms_made 即可，即可以选取第一批次的前 5 对多时相多光谱图像记录
         #     3. 每一对多时相多光谱图像之中有8张图像（即，revisited=8），可以利用showimage8提取图像之后，将这八张图像进行合并，保存为一张图片
-        save_train_dir = r"/home/tongyufei/Pansharpen-DL-toolbox/UDL/results/image/TRNet_PAN_FusionNet/train"
+        save_train_dir = r"results/image/TRNet_PAN_FusionNet/train"
         if self.training and not getattr(self, "_saved_train_images_done", False):
             os.makedirs(save_train_dir, exist_ok=True)  # 若不存在就创建
             with torch.no_grad():
@@ -358,7 +358,7 @@ class TRNet_PAN_FusionNet(nn.Module):
         #     1. 调整格式： showimage8的输入格式是[h,w,C]，当前多时相多光谱图像x的格式是[B,R,C,h,w]，所以需要每一批每一个revisited单独保存
         #     2. 保存图像个数： 总共只需要记录 5 对多时相多光谱图像 ms_made 即可，即可以选取第一批次的前 5 对多时相多光谱图像记录
         #     3. 每一对多时相多光谱图像之中有8张图像（即，revisited=8），可以利用showimage8提取图像之后，将这八张图像进行合并，保存为一张图片
-        save_val_dir = r"/home/tongyufei/Pansharpen-DL-toolbox/UDL/results/image/TRNet_PAN_FusionNet/test"
+        save_val_dir = r"results/image/TRNet_PAN_FusionNet/test"
         if not self.training and not getattr(self, "_saved_train_images_done", False):
             os.makedirs(save_val_dir, exist_ok=True)  # 若不存在就创建
             with torch.no_grad():
