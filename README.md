@@ -2,6 +2,11 @@
 
 > Official Implementation of **SatFusion** and its enhanced variant **SatFusion***  
 > **SatFusion: A Unified Framework for Enhancing Remote Sensing Images via Multi-Frame and Multi-Source Images Fusion**
+
+Accepted by the **34th ACM International Conference on Multimedia (ACM MM 2026)**.
+
+Paper: [https://doi.org/10.1145/3767308.3836355](https://doi.org/10.1145/3767308.3836355)
+
 ---
 
 ## 🛰️ Overview
@@ -11,7 +16,8 @@ Unlike existing approaches that treat **Multi-Frame Super-Resolution (MFSR)** an
 
 **SatFusion*** is an enhanced variant of SatFusion that enables spatially adaptive multi-frame feature aggregation, strengthening the coupling between multi-frame and multi-source features and improving model generalization across diverse input scenarios.
 
-![](SatFusion.png)
+![Overview of SatFusion](assets/SatFusion.png)
+
 ---
 
 ## 🔬 Key Features
@@ -20,7 +26,9 @@ Unlike existing approaches that treat **Multi-Frame Super-Resolution (MFSR)** an
 - **Multi-Source Image Fusion (MSIF)** — Injects fine-grained spatial details from high-resolution PAN images  
 - **Fusion Composition Module** — Adaptive feature fusion with residual connections and spectral refinement  
 - **SatFusion*** — PAN-guided multi-frame fusing for enhanced model generalization
-![](SatFusion2.png)
+
+![Overview of SatFusion*](assets/SatFusion2.png)
+
 ---
 
 ## 🧩 Architecture
@@ -68,7 +76,7 @@ code_worldstrat/
     ├── datasets.py
     ├── datasources.py
     ├── lightning_modules.py
-    ├── loss.py
+    ├── losses.py
     ├── modules.py
     ├── plot.py
     ├── train.py
@@ -112,13 +120,22 @@ code_worldstrat/
 
 Install additional dependencies:
 ```bash
+cd code_worldstrat
 pip install -r requirements.txt
 ```
-To run the block of Pan-Mamba , Vision-Mamba is required.You can refer to the guidance in [Pan-Mamba](https://github.com/alexhe101/pan-mamba) and this blog [Install Vision Mamba on Linux](https://zhuanlan.zhihu.com/p/687359086).
+
+To run the Pan-Mamba block, Vision Mamba is required. Refer to the [Pan-Mamba repository](https://github.com/alexhe101/pan-mamba) and the guide [Install Vision Mamba on Linux](https://zhuanlan.zhihu.com/p/687359086).
 
 #### 🚀 Training, Validation & Testing
 
-Set the params `root` as your root dir of the dataset and `list_of_aios` as `"pretrained_model/final_split.csv"` in file `Train_Val_Test.py`. Run `Train_Val_Test.py` to train, validate, and test the model.
+Set `WORLDSTRAT_ROOT` to the WorldStrat dataset directory and select a GPU with `CUDA_VISIBLE_DEVICES`. The split file is read from `pretrained_model/final_split.csv` automatically.
+
+```bash
+cd code_worldstrat
+WORLDSTRAT_ROOT=/path/to/dataset CUDA_VISIBLE_DEVICES=0 python Train_Val_Test.py
+```
+
+If `WORLDSTRAT_ROOT` is not set, the script uses `dataset_entire` next to the repository directory. Edit the `runs` list in `Train_Val_Test.py` to select the MFIF and MSIF modules for an experiment.
 
 The process of training is visible on [Weights & Biases](https://wandb.ai). Replace the `project` and `entity` in `src/train.py`. For details, refer to [Weights & Biases quickstart guide](https://wandb.ai/quickstart?).
 
@@ -163,10 +180,27 @@ code_wv3_qb_gf2/
 
 - **model/**  
   Contains the core implementation of each method.
-  For each architecture (e.g., PNN, TRNet_PNN, TRNet_PAN_PNN,), the implementation
+  For each architecture (e.g., PNN, TRNet_PNN, or TRNet_PAN_PNN), the implementation
   is typically divided into two parts:
   - `*_main.py`: loss functions  
   - `model_*.py`: defines the network architecture
+
+---
+
+## 📝 Citation
+
+If you find this work useful, please cite:
+
+```bibtex
+@inproceedings{tong2026satfusion,
+  author    = {Yufei Tong and Guanjie Cheng and Peihan Wu and Feiyi Chen and Xinkui Zhao and Shuiguang Deng},
+  title     = {SatFusion: A Unified Framework for Enhancing Remote Sensing Images via Multi-Frame and Multi-Source Images Fusion},
+  booktitle = {Proceedings of the 34th ACM International Conference on Multimedia},
+  year      = {2026},
+  doi       = {10.1145/3767308.3836355}
+}
+```
+
 ---
 
 ## 🤝 Issues and Contributions
