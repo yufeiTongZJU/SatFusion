@@ -7,6 +7,8 @@ Accepted by the **34th ACM International Conference on Multimedia (ACM MM 2026)*
 
 Paper: [https://doi.org/10.1145/3767308.3836355](https://doi.org/10.1145/3767308.3836355)
 
+Supplementary material: [Full paper with Appendices A-H](supplementary_material/SatFusion_Full_Paper_with_Appendices.pdf)
+
 ---
 
 ## 🛰️ Overview
